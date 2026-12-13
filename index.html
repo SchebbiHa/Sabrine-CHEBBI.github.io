@@ -8,179 +8,175 @@
   <link rel="canonical" href="https://schebbiha.github.io/Sabrine-CHEBBI.github.io/">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
 
   <style>
-    /* Basic Reset */
-    * { margin:0; padding:0; box-sizing: border-box; }
+    :root {
+      --ink: #1d2430;
+      --muted: #5b6573;
+      --line: #e6e2da;
+      --paper: #fbfaf7;
+      --white: #ffffff;
+      --accent: #8a1c3c;
+      --accent-soft: #f4e9ec;
+      --navy: #13294b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Lora', serif;
-      line-height: 1.6;
-      background: #f9f9f9;
-      color: #222;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--paper);
     }
 
-    /* Header Hero */
-    header {
-      background: linear-gradient(120deg, #0a2540, #7a1435);
-      color: #fff;
-      text-align: center;
-      padding: 3rem 1rem;
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      max-width: 1180px;
+      margin: 0 auto;
+      min-height: 100vh;
     }
 
-    header h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 3rem;
-      font-weight: 700;
-    }
-
-    header p {
-      font-size: 1.2rem;
-      margin: 0.4rem 0;
-      font-style: italic;
-    }
-
-    header img {
-      width: 220px;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #fff;
-      margin-top: 1rem;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-      transition: transform 0.3s ease;
-    }
-    header img:hover { transform: scale(1.05); }
-
-    .header-links { margin-top: 1rem; }
-    .header-links a {
-      display: inline-block;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.7);
-      border-radius: 20px;
-      padding: 0.3rem 1rem;
-      margin: 0.3rem;
-      text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
-      transition: background 0.3s;
-    }
-    .header-links a:hover { background: rgba(255,255,255,0.15); color: #fff; }
-
-    /* Navigation */
-    nav {
-      display: flex;
-      justify-content: center;
-      background: #ec407a;
-      padding: 0.6rem;
-      flex-wrap: wrap;
+    /* Profile column */
+    .profile {
       position: sticky;
       top: 0;
-      z-index: 10;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 3rem 2rem 2rem;
+      border-right: 1px solid var(--line);
+      text-align: center;
     }
-
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      margin: 0.4rem 0.9rem;
-      transition: opacity 0.3s;
+    .profile img {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--white);
+      box-shadow: 0 0 0 1px var(--line);
     }
-    nav a:hover { color: #fff; opacity: 0.75; }
-
-    /* Main Container */
-    .container {
+    .profile h1 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin-top: 1rem;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+    .profile .role {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+    }
+    .profile .badge {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 0.2rem 0.8rem;
+    }
+    .profile-links {
       display: flex;
-      max-width: 1200px;
-      margin: 2rem auto;
-      gap: 2rem;
-      padding: 0 1rem;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
     }
+    .profile-links a {
+      font-size: 0.85rem;
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: 6px;
+      padding: 0.3rem 0.8rem;
+      color: var(--navy);
+    }
+    .profile-links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
-    /* Sidebar */
-    .sidebar {
-      flex: 0 0 230px;
-      background: #fff;
-      border-radius: 10px;
-      padding: 1.2rem;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      position: sticky;
-      top: 4.5rem;
-      height: fit-content;
+    .toc {
+      list-style: none;
+      text-align: left;
+      margin-top: 2rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.2rem;
     }
-    .sidebar h3 {
-      font-family: 'Montserrat', sans-serif;
-      color: #7a1435;
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
+    .toc li { margin: 0.15rem 0; }
+    .toc a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding: 0.25rem 0.6rem;
+      border-left: 2px solid transparent;
     }
-    .sidebar p { font-size: 0.95rem; margin-bottom: 0.8rem; }
-    .sidebar ul { list-style: none; padding-left: 0; }
-    .sidebar ul li { margin: 0.5rem 0; }
-    .sidebar ul li a {
-      text-decoration: none;
-      color: #ec407a;
-      font-weight: 700;
-    }
-    .sidebar ul li a:hover { color: #d81b60; }
+    .toc a:hover { color: var(--accent); border-left-color: var(--accent); text-decoration: none; }
 
-    /* Content Sections */
-    .content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2rem; }
+    /* Main content */
+    .content { padding: 3rem 3.5rem 2rem; min-width: 0; }
 
     section {
-      background: #fff;
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
-      scroll-margin-top: 4.5rem;
+      padding: 2.2rem 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 1rem;
     }
+    section:first-child { padding-top: 0; }
+    section:last-child { border-bottom: none; }
 
     h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 2rem;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--navy);
       margin-bottom: 1rem;
-      color: #7a1435;
-      border-bottom: 2px solid #eee;
-      padding-bottom: 0.3rem;
     }
-
+    h2::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: var(--accent);
+      margin-top: 0.4rem;
+    }
     h3 {
-      font-family: 'Montserrat', sans-serif;
-      color: #0a2540;
-      font-size: 1.2rem;
-      margin: 1.4rem 0 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 1.6rem 0 0.6rem;
     }
-    section > h3:first-of-type { margin-top: 0.5rem; }
+    section > h3:first-of-type { margin-top: 0.6rem; }
 
     p + p { margin-top: 0.8rem; }
+    ul { padding-left: 1.2rem; }
+    li { margin-bottom: 0.6rem; }
+    li::marker { color: var(--accent); }
 
-    ul { padding-left: 1.5rem; }
-    li { margin-bottom: 0.7rem; }
-    li ul { margin-top: 0.4rem; }
-    li li { margin-bottom: 0.2rem; }
+    .highlight { font-weight: 600; color: var(--navy); }
+    .meta { color: var(--muted); font-size: 0.92rem; }
 
-    a { color: #0a2540; font-weight: 600; transition: color 0.3s; }
-    a:hover { color: #7a1435; }
-
-    .highlight { color: #7a1435; font-weight: 600; }
-
-    .meta { color: #555; font-size: 0.95rem; }
+    /* Dated lists */
     ul.dated { list-style: none; padding-left: 0; }
     ul.dated li { position: relative; padding-left: 9rem; }
     .year {
       position: absolute;
       left: 0;
       width: 8.5rem;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      color: #7a1435;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Timeline entries */
+    /* Entries (positions, education) */
     .entry { margin-bottom: 1.2rem; }
     .entry-head {
       display: flex;
@@ -188,68 +184,64 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
-    .entry-head strong { color: #0a2540; }
-    .entry-date {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      color: #7a1435;
-      white-space: nowrap;
-    }
+    .entry-head strong { color: var(--navy); font-weight: 600; }
+    .entry-date { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
 
     /* Research cards */
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 1rem;
-      margin-top: 1rem;
+      margin-top: 1.2rem;
     }
     .card {
-      border: 1px solid #eee;
-      border-top: 4px solid #ec407a;
-      border-radius: 8px;
-      padding: 1rem;
-      background: #fdfbfc;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
     }
-    .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
-    .card p { font-size: 0.95rem; }
+    .card h3 {
+      margin: 0 0 0.4rem;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Publications */
+    #publications li { margin-bottom: 0.9rem; }
+    #publications li > a { font-weight: 600; color: var(--navy); }
+    #publications li > a:hover { color: var(--accent); }
 
     /* Tables */
-    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.95rem; }
-    th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid #eee; vertical-align: top; }
-    th { font-family: 'Montserrat', sans-serif; color: #0a2540; background: #f6f1f3; }
     .table-wrap { overflow-x: auto; }
-
-    .tag {
-      display: inline-block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #fff;
-      background: #0a2540;
-      border-radius: 4px;
-      padding: 0.05rem 0.45rem;
-      margin-right: 0.3rem;
-      vertical-align: middle;
-    }
-    .tag.pink { background: #ec407a; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 0.8rem; }
+    th, td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--navy); background: var(--accent-soft); }
+    td:first-child { white-space: nowrap; color: var(--muted); }
 
     /* Footer */
     footer {
-      background: #0a2540;
-      color: #fff;
       text-align: center;
-      padding: 2rem 1rem;
-      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 2rem 1rem 3rem;
     }
-    footer a { color: #ec407a; }
 
     /* Responsive */
     @media (max-width: 900px) {
-      header h1 { font-size: 2.3rem; }
-      .container { flex-direction: column; }
-      .sidebar { display: none; }
-      nav { position: static; }
-      section { padding: 1.3rem; }
+      .layout { grid-template-columns: 1fr; }
+      .profile {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 2.5rem 1.5rem 1.5rem;
+      }
+      .toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem; }
+      .toc a { border-left: none; padding: 0.2rem 0.5rem; }
+      .content { padding: 2rem 1.3rem; }
       ul.dated li { padding-left: 0; }
       .year { position: static; display: block; width: auto; }
     }
@@ -258,49 +250,28 @@
 
 <body>
 
-<header>
-  <h1>Sabrine CHEBBI</h1>
-  <p>Postdoctoral Researcher at Inria Lille</p>
-  <p>Université de Lille - CRIStAL - Scool Team</p>
-  <img src="photo.png" alt="Sabrine Chebbi">
-  <div class="header-links">
-    <a href="cv.pdf" target="_blank">CV (PDF)</a>
-    <a href="#publications">Publications</a>
-    <a href="#contact">Contact</a>
-  </div>
-</header>
+<div class="layout">
 
-<nav>
-  <a href="#about">About</a>
-  <a href="#news">News</a>
-  <a href="#research">Research</a>
-  <a href="#publications">Publications</a>
-  <a href="#positions">Positions</a>
-  <a href="#education">Education</a>
-  <a href="#teaching">Teaching</a>
-  <a href="#talks">Talks</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-<div class="container">
-
-  <aside class="sidebar">
-    <h3>Sabrine Chebbi</h3>
-    <p>Postdoctoral researcher<br>Inria Lille &ndash; Scool team</p>
-    <p class="meta">Qualified for Associate Professorship (CNU Section 26)</p>
-    <ul>
-      <li><a href="#about">About me</a></li>
+  <aside class="profile">
+    <img src="photo.png" alt="Sabrine Chebbi">
+    <h1>Sabrine Chebbi</h1>
+    <p class="role">Postdoctoral Researcher<br>Inria Lille &middot; CRIStAL &middot; Scool team</p>
+    <span class="badge">Qualified MCF &middot; CNU Section 26</span>
+    <div class="profile-links">
+      <a href="cv.pdf" target="_blank">CV</a>
+      <a href="mailto:sabrine.chebbi@inria.fr">Email</a>
+      <a href="https://arxiv.org/abs/2409.15872" target="_blank">arXiv</a>
+    </div>
+    <ul class="toc">
+      <li><a href="#about">About</a></li>
       <li><a href="#news">News</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#positions">Positions</a></li>
-      <li><a href="#education">Education</a></li>
       <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#supervision">Supervision &amp; service</a></li>
       <li><a href="#talks">Talks &amp; events</a></li>
       <li><a href="#awards">Awards &amp; skills</a></li>
       <li><a href="#women-science">Women in science</a></li>
-      <li><a href="#cv">CV</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </aside>
@@ -432,26 +403,6 @@
       </div>
     </section>
 
-    <!-- EDUCATION -->
-    <section id="education">
-      <h2>Education</h2>
-      <div class="entry">
-        <div class="entry-head"><strong>Qualification for Associate Professorship (CNU Section 26)</strong><span class="entry-date">France</span></div>
-      </div>
-      <div class="entry">
-        <div class="entry-head"><strong>PhD in Mathematics &ndash; Faculty of Sciences of Tunis, University of Tunis El Manar</strong><span class="entry-date">2016&ndash;2020</span></div>
-        <p class="meta"><em>Asymptotic Behavior and Optimality of the Energy of Certain Timoshenko Systems</em>. Defended on January 9, 2020. Supervisors: Ahmed Bchatnia and Makram Hamouda. Highest honors with congratulations of the jury.</p>
-      </div>
-      <div class="entry">
-        <div class="entry-head"><strong>Master&rsquo;s Degree in Mathematical Modeling and Scientific Computing &ndash; National Engineering School of Tunis</strong><span class="entry-date">2014&ndash;2016</span></div>
-        <p class="meta">Thesis: Lower energy estimates for the Timoshenko system and the Petrowski equation.</p>
-      </div>
-      <div class="entry">
-        <div class="entry-head"><strong>Bachelor&rsquo;s Degree in Fundamental Mathematics &ndash; Faculty of Sciences of Tunis</strong><span class="entry-date">2010&ndash;2014</span></div>
-        <p class="meta">Top 5 of the class.</p>
-      </div>
-    </section>
-
     <!-- TEACHING -->
     <section id="teaching">
       <h2>Teaching</h2>
@@ -467,26 +418,6 @@
           <tr><td>2017&ndash;2020</td><td>Lecturer and TA</td><td>Higher School of Statistics and Information Analysis, University of Carthage</td><td>Calculus of Variations, Differential Calculus, Convex Optimization</td></tr>
         </table>
       </div>
-    </section>
-
-    <!-- SUPERVISION & SERVICE -->
-    <section id="supervision">
-      <h2>Supervision &amp; Service</h2>
-      <h3>Supervision</h3>
-      <ul>
-        <li><a href="https://scholar.google.com/citations?user=dUbItFAAAAAJ&amp;hl=en" target="_blank">Nicolás Valenzuela</a>, visiting researcher from Chile at Inria Lille: numerical analysis of fluid&ndash;structure interaction with time-dependent domains using PINNs. Collaboration ongoing with biweekly meetings.</li>
-        <li>Joseph Muthui Wacira, PhD student at AIMS South Africa (co-supervision): PINNs for the energy decay of beam systems, leading to <a href="https://arxiv.org/abs/2409.15872" target="_blank">arXiv:2409.15872</a> and the <a href="https://openreview.net/forum?id=QvGLfi4Zt8" target="_blank">SampTA 2025 poster</a>.</li>
-      </ul>
-      <h3>Coordination and organization</h3>
-      <ul>
-        <li>Organizer of a biweekly <strong>data science reading group</strong> (machine learning and reinforcement learning) for PhD and Master&rsquo;s students, University of Tübingen and AIMS South Africa, under the supervision of Bubacarr Bah.</li>
-        <li>Organization of the <a href="https://groups.google.com/a/aims.ac.za/g/news/c/2jmEIE8tboE" target="_blank">IWR&ndash;AIMS International Day of Mathematics</a> event at AIMS, with Heidelberg University (March 14, 2023).</li>
-        <li>Contribution to the organization of the <a href="https://www.iwr.uni-heidelberg.de/en/training/heiaims" target="_blank">heiAIMS kick-off meeting</a>, Heidelberg, July 10&ndash;12, 2023, where I presented my research.</li>
-        <li>Contribution to the organization of the International Women&rsquo;s Day workshop <a href="https://tuewiml.github.io/news.html" target="_blank">&ldquo;Machine Learning: from Theory to Application&rdquo;</a>, March 8, 2024.</li>
-        <li>Member of the <a href="https://ai.aims.ac.za/selection" target="_blank">selection committee</a> of the Master&rsquo;s program &ldquo;AI for Science&rdquo; at AIMS: application review and shortlisting.</li>
-        <li>Organizing committee of the weekly PhD seminar in mathematics, Faculty of Sciences of Tunis (2018&ndash;2019).</li>
-        <li>Contribution to the organization of <strong>EWRL 2026</strong> in Lille with the Scool team.</li>
-      </ul>
     </section>
 
     <!-- TALKS & EVENTS -->
@@ -569,8 +500,7 @@
 </div>
 
 <footer>
-  <p>&copy; 2026 Sabrine Chebbi &middot; Last updated: December 2026</p>
-  <p><a href="#about">Back to top</a></p>
+  <p>&copy; 2026 Sabrine Chebbi &middot; Last updated December 2026 &middot; <a href="#about">Back to top</a></p>
 </footer>
 
 </body>
