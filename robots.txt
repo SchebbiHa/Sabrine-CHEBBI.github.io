@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://schebbiha.github.io/Sabrine-CHEBBI.github.io/sitemap.xml
