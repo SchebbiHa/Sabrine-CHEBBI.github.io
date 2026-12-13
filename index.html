@@ -4,20 +4,22 @@
   <meta charset="UTF-8">
   <title>Sabrine CHEBBI - Personal Website</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sabrine Chebbi, postdoctoral researcher at Inria Lille (Scool team, CRIStAL). Research on Timoshenko systems, fluid-structure interaction, physics-informed neural networks and multi-armed bandits.">
+  <link rel="canonical" href="https://schebbiha.github.io/Sabrine-CHEBBI.github.io/">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Lora&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
 
   <style>
     /* Basic Reset */
     * { margin:0; padding:0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Lora', serif;
       line-height: 1.6;
       background: #f9f9f9;
       color: #222;
-      scroll-behavior: smooth;
     }
 
     /* Header Hero */
@@ -26,7 +28,6 @@
       color: #fff;
       text-align: center;
       padding: 3rem 1rem;
-      position: relative;
     }
 
     header h1 {
@@ -37,45 +38,59 @@
 
     header p {
       font-size: 1.2rem;
-      margin: 0.5rem 0;
+      margin: 0.4rem 0;
       font-style: italic;
     }
 
- header img {
-  width: 220px;
-  height: auto;        /* garde les proportions */
-  aspect-ratio: 1 / 1; /* force un carré */
-  border-radius: 50%;
-  object-fit: cover;   /* évite la déformation */
-  border: 3px solid #fff;
-  margin-top: 1rem;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  transition: transform 0.3s ease;
-}
-
-
-    header img:hover {
-      transform: scale(1.05);
+    header img {
+      width: 220px;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      margin-top: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
     }
+    header img:hover { transform: scale(1.05); }
+
+    .header-links { margin-top: 1rem; }
+    .header-links a {
+      display: inline-block;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 20px;
+      padding: 0.3rem 1rem;
+      margin: 0.3rem;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+    .header-links a:hover { background: rgba(255,255,255,0.15); color: #fff; }
 
     /* Navigation */
     nav {
       display: flex;
       justify-content: center;
       background: #ec407a;
-      padding: 0.8rem;
+      padding: 0.6rem;
       flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
     nav a {
       color: #fff;
       text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
       font-weight: 700;
-      margin: 0.5rem 1rem;
-      transition: color 0.3s;
+      margin: 0.4rem 0.9rem;
+      transition: opacity 0.3s;
     }
-
-    nav a:hover { color: #fff2; }
+    nav a:hover { color: #fff; opacity: 0.75; }
 
     /* Main Container */
     .container {
@@ -88,40 +103,40 @@
 
     /* Sidebar */
     .sidebar {
-      flex: 0 0 220px;
+      flex: 0 0 230px;
       background: #fff;
       border-radius: 10px;
-      padding: 1rem;
+      padding: 1.2rem;
       box-shadow: 0 4px 15px rgba(0,0,0,0.05);
       position: sticky;
-      top: 2rem;
+      top: 4.5rem;
       height: fit-content;
     }
-
-    .sidebar ul { list-style: none; }
-    .sidebar ul li { margin: 1rem 0; }
+    .sidebar h3 {
+      font-family: 'Montserrat', sans-serif;
+      color: #7a1435;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .sidebar p { font-size: 0.95rem; margin-bottom: 0.8rem; }
+    .sidebar ul { list-style: none; padding-left: 0; }
+    .sidebar ul li { margin: 0.5rem 0; }
     .sidebar ul li a {
       text-decoration: none;
       color: #ec407a;
       font-weight: 700;
-      transition: color 0.3s;
     }
     .sidebar ul li a:hover { color: #d81b60; }
 
     /* Content Sections */
-    .content { flex: 1; display: flex; flex-direction: column; gap: 2rem; }
+    .content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2rem; }
 
     section {
       background: #fff;
       padding: 2rem;
       border-radius: 12px;
       box-shadow: 0 6px 20px rgba(0,0,0,0.05);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    section:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+      scroll-margin-top: 4.5rem;
     }
 
     h2 {
@@ -133,11 +148,90 @@
       padding-bottom: 0.3rem;
     }
 
+    h3 {
+      font-family: 'Montserrat', sans-serif;
+      color: #0a2540;
+      font-size: 1.2rem;
+      margin: 1.4rem 0 0.6rem;
+    }
+    section > h3:first-of-type { margin-top: 0.5rem; }
+
+    p + p { margin-top: 0.8rem; }
+
     ul { padding-left: 1.5rem; }
-    li { margin-bottom: 1rem; }
+    li { margin-bottom: 0.7rem; }
+    li ul { margin-top: 0.4rem; }
+    li li { margin-bottom: 0.2rem; }
 
     a { color: #0a2540; font-weight: 600; transition: color 0.3s; }
     a:hover { color: #7a1435; }
+
+    .highlight { color: #7a1435; font-weight: 600; }
+
+    .meta { color: #555; font-size: 0.95rem; }
+    ul.dated { list-style: none; padding-left: 0; }
+    ul.dated li { position: relative; padding-left: 9rem; }
+    .year {
+      position: absolute;
+      left: 0;
+      width: 8.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: #7a1435;
+    }
+
+    /* Timeline entries */
+    .entry { margin-bottom: 1.2rem; }
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .entry-head strong { color: #0a2540; }
+    .entry-date {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: #7a1435;
+      white-space: nowrap;
+    }
+
+    /* Research cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .card {
+      border: 1px solid #eee;
+      border-top: 4px solid #ec407a;
+      border-radius: 8px;
+      padding: 1rem;
+      background: #fdfbfc;
+    }
+    .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+    .card p { font-size: 0.95rem; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid #eee; vertical-align: top; }
+    th { font-family: 'Montserrat', sans-serif; color: #0a2540; background: #f6f1f3; }
+    .table-wrap { overflow-x: auto; }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      background: #0a2540;
+      border-radius: 4px;
+      padding: 0.05rem 0.45rem;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+    }
+    .tag.pink { background: #ec407a; }
 
     /* Footer */
     footer {
@@ -147,14 +241,17 @@
       padding: 2rem 1rem;
       margin-top: 3rem;
     }
-
     footer a { color: #ec407a; }
 
     /* Responsive */
-    @media(max-width: 900px) {
+    @media (max-width: 900px) {
+      header h1 { font-size: 2.3rem; }
       .container { flex-direction: column; }
-      .sidebar { flex: none; width: 100%; position: relative; top: auto; }
-      nav { flex-direction: column; }
+      .sidebar { display: none; }
+      nav { position: static; }
+      section { padding: 1.3rem; }
+      ul.dated li { padding-left: 0; }
+      .year { position: static; display: block; width: auto; }
     }
   </style>
 </head>
@@ -165,72 +262,316 @@
   <h1>Sabrine CHEBBI</h1>
   <p>Postdoctoral Researcher at Inria Lille</p>
   <p>Université de Lille - CRIStAL - Scool Team</p>
-  <img src="photo.png" alt="Sabrine Chebbi Photo">
+  <img src="photo.png" alt="Sabrine Chebbi">
+  <div class="header-links">
+    <a href="cv.pdf" target="_blank">CV (PDF)</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </div>
 </header>
 
 <nav>
   <a href="#about">About</a>
-  <a href="#projects">Projects</a>
+  <a href="#news">News</a>
+  <a href="#research">Research</a>
   <a href="#publications">Publications</a>
+  <a href="#positions">Positions</a>
   <a href="#education">Education</a>
+  <a href="#teaching">Teaching</a>
+  <a href="#talks">Talks</a>
   <a href="#contact">Contact</a>
 </nav>
 
+<div class="container">
 
-  <div class="content">
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:sabrine.chebbi-at-inria.fr">sabrine.chebbi-at-inria.fr</a></p>
-      <p>Inria Lille, Nord Europe, Scool Team</p>
-    </section>
+  <aside class="sidebar">
+    <h3>Sabrine Chebbi</h3>
+    <p>Postdoctoral researcher<br>Inria Lille &ndash; Scool team</p>
+    <p class="meta">Qualified for Associate Professorship (CNU Section 26)</p>
+    <ul>
+      <li><a href="#about">About me</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#positions">Positions</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#supervision">Supervision &amp; service</a></li>
+      <li><a href="#talks">Talks &amp; events</a></li>
+      <li><a href="#awards">Awards &amp; skills</a></li>
+      <li><a href="#women-science">Women in science</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <!-- ABOUT -->
     <section id="about">
       <h2>About Me</h2>
-     <p> I am currently a <span class="highlight">postdoctoral researcher</span> at <span class="highlight">Inria Lille</span>, France, affiliated with the <span class="highlight">CRIStAL Laboratory</span> and the <span class="highlight">Scool research team</span>. Prior to this, I held a postdoctoral position at <span class="highlight">AIMS South Africa</span> and was a member of the <span class="highlight">Decision Making group</span> within the <span class="highlight">Computer Science Department</span> at the <span class="highlight">University of Tübingen</span>, Germany. I completed my <span class="highlight">PhD</span> at the <span class="highlight">Nonlinear Analysis and Geometry Laboratory (LR21ES08)</span> at university of Tunis El Manar, under the supervision of <span class="highlight">Ahmed Bchatnia</span> and <span class="highlight">Makram Hamouda</span>. </p>
+      <p>I am currently a <span class="highlight">postdoctoral researcher</span> at <span class="highlight">Inria Lille</span>, France, in the <span class="highlight">CRIStAL Laboratory</span> and the <a href="https://team.inria.fr/scool/" target="_blank">Scool research team</a>, working with <span class="highlight">Émilie Kaufmann</span> on robust nonparametric bandit algorithms. Before that, I was a postdoctoral researcher at the <span class="highlight">University of Tübingen</span> (Decision Making group, Computer Science Department), Germany, in collaboration with <span class="highlight">AIMS South Africa</span>, and at the <span class="highlight">Institute of Mathematics of the Czech Academy of Sciences</span>.</p>
+      <p>I completed my <span class="highlight">PhD in Mathematics</span> in January 2020 at the Nonlinear Analysis and Geometry Laboratory (LR21ES08), Faculty of Sciences of Tunis, University of Tunis El Manar, under the supervision of <span class="highlight">Ahmed Bchatnia</span> and <span class="highlight">Makram Hamouda</span>. My thesis received the <span class="highlight">TWMA Best PhD Thesis Award in Pure Mathematics</span> (2020). I am qualified for Associate Professorship in France (CNU Section 26).</p>
+      <p>My research lies at the interface of <span class="highlight">partial differential equations</span>, <span class="highlight">scientific computing</span> and <span class="highlight">machine learning</span>. I started with the asymptotic behavior and optimal energy decay of damped Timoshenko beam and Mindlin&ndash;Timoshenko plate systems, then moved to fluid&ndash;structure interaction, physics-informed neural networks (PINNs), and sequential decision-making with structured multi-armed bandits.</p>
     </section>
 
-    <section id="cv"> <h2>CV</h2> <p>You can download my CV here: <a href="cv.pdf" target="_blank">Download CV (PDF)</a></p> </section>
-    
+    <!-- NEWS -->
+    <section id="news">
+      <h2>News</h2>
+      <ul class="dated">
+        <li><span class="year">2025&ndash;2026</span> Teaching assistant at the <strong>University of Lille</strong>: Analysis (L1), Probability and Statistics (L2 Computer Science), Statistical Inference (L3 Mathematics).</li>
+        <li><span class="year">20 Nov 2025</span> Participated in <strong>Startup Festival 2025</strong> (&ldquo;Can we still build an AI startup?&rdquo;) and presented my experience of Horizon Start Up Day.</li>
+        <li><span class="year">5&ndash;7 Nov 2025</span> Attended the <a href="https://joon-kwon.github.io/2025-workshop/" target="_blank">workshop at IHP, Paris</a>, organized by Joon Kwon and Vianney Perchet.</li>
+        <li><span class="year">2025</span> Poster <em>&ldquo;Timoshenko Energy Decay Rate with Physics-Informed Neural Networks (PINNs)&rdquo;</em> accepted at <strong>SampTA 2025</strong> (15th International Conference on Sampling Theory and Applications).</li>
+        <li><span class="year">2025</span> Supervised <a href="https://scholar.google.com/citations?user=dUbItFAAAAAJ&amp;hl=en" target="_blank">Nicolás Valenzuela</a> (visiting researcher from Chile) at Inria Lille on PINNs for fluid&ndash;structure interaction in time-dependent domains.</li>
+        <li><span class="year">25&ndash;26 Feb 2025</span> Training &ldquo;Supervising and mentoring PhD students&rdquo; with Adocmétis at Inria.</li>
+        <li><span class="year">2024</span> I became a <strong>postdoctoral researcher</strong> at <a href="https://www.inria.fr/en" target="_blank">Inria Lille</a> and a member of the <a href="https://team.inria.fr/scool/team-members/" target="_blank">Scool team</a>.</li>
+        <li><span class="year">14&ndash;19 Apr 2024</span> Talk <em>&ldquo;Physics-Informed Neural Networks for Timoshenko System with Thermoelasticity&rdquo;</em> at the AIMS Rwanda data science workshop &ldquo;From Theory to Practice&rdquo;, Kigali.</li>
+        <li><span class="year">8 Mar 2024</span> Contributed to the organization of the International Women&rsquo;s Day workshop <a href="https://tuewiml.github.io/news.html" target="_blank">&ldquo;Machine Learning: from Theory to Application&rdquo;</a>, Tübingen.</li>
+        <li><span class="year">20 Feb 2024</span> Talk <em>&ldquo;Machine Learning Tools for Solving Beam Models&rdquo;</em> at the Applied Mathematics Webinar. <a href="https://sites.google.com/view/webinar-iau" target="_blank">Webinar page</a> | <a href="https://www.youtube.com/watch?v=cTvPnk97kZQ" target="_blank">YouTube video</a></li>
+        <li><span class="year">2024</span> Became a member of the <a href="https://tuewiml.github.io/" target="_blank">Women in Machine Learning</a> community in Tübingen.</li>
+      </ul>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research">
+      <h2>Research</h2>
+      <p>My research is collaborative and interdisciplinary, connecting PDE analysis and modeling, numerical methods, machine learning and decision theory.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Timoshenko systems &amp; energy decay</h3>
+          <p>Asymptotic behavior and optimality of the energy decay rate for nonlinearly damped Timoshenko beams with thermoelasticity (Fourier&ndash;Cattaneo law), and for the 2D Mindlin&ndash;Timoshenko plate system: sharp upper and lower energy estimates.</p>
+        </div>
+        <div class="card">
+          <h3>Fluid&ndash;structure interaction</h3>
+          <p>Existence and uniqueness of strong solutions for a piston&ndash;spring system interacting with a compressible viscous gas (Navier&ndash;Stokes coupled with an ODE), with an explicit maximal existence time: a simplified model of respiration.</p>
+        </div>
+        <div class="card">
+          <h3>Numerical analysis &amp; PINNs</h3>
+          <p>Finite element and finite difference schemes that preserve the discrete energy behavior, and physics-informed neural networks that recover the theoretical energy decay rates of Timoshenko systems.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-armed bandits</h3>
+          <p>Asymptotically optimal algorithms for linear bandits with finitely many arms (leader selection, posterior resampling, duels), distributed bandits with gossip communication, and continuous-time limits of regret.</p>
+        </div>
+      </div>
+
+      <h3>Current projects</h3>
+      <ul>
+        <li><strong>Robust nonparametric and linear bandit algorithms</strong> &ndash; with Émilie Kaufmann (Inria Lille, Scool).</li>
+        <li><strong>Distributed contextual bandits</strong> &ndash; gossip-based successive elimination for heterogeneous agents on a network, with Juliette Achdou and Hao Qiu.</li>
+        <li><strong>PINNs for fluid&ndash;structure interaction in time-dependent domains</strong> &ndash; with Nicolás Valenzuela.</li>
+        <li><strong>Neural operators</strong> &ndash; with Dinna Ranirina.</li>
+      </ul>
+
+      <h3>Research project directions</h3>
+      <ul>
+        <li>Asymptotic behavior of Timoshenko systems in &#8477;<sup>3</sup>.</li>
+        <li>Fluid&ndash;structure interaction models.</li>
+        <li>Interaction between PDEs and machine learning: PINNs for fluid&ndash;structure systems, and PDEs for online learning in continuous time.</li>
+      </ul>
+
+      <h3>Research visits</h3>
+      <ul class="dated">
+        <li><span class="year">Sep&ndash;Nov 2022</span> Institute of Mathematics, Czech Academy of Sciences, Prague (3 months).</li>
+        <li><span class="year">Apr 2022</span> Institute of Mathematics, Czech Academy of Sciences, Prague (2 weeks).</li>
+        <li><span class="year">Jun&ndash;Aug 2019</span> University of Picardie Jules Verne, Amiens, France.</li>
+        <li><span class="year">May&ndash;Jul 2018</span> University of Picardie Jules Verne, Amiens, France.</li>
+      </ul>
+    </section>
+
+    <!-- PUBLICATIONS -->
     <section id="publications">
       <h2>Publications</h2>
+
+      <h3>Journal articles</h3>
       <ul>
-        <li><a href="https://doi.org/10.1007/s40314-019-0982-6" target="_blank">Discrete energy behavior of a damped Timoshenko system</a> – C Sabrine, H Makram, Computational and Applied Mathematics 39(1), 4-8, 2020</li>
-        <li><a href="https://doi.org/10.3233/ASY-191519" target="_blank">Lower bound and optimality for a nonlinearly damped Timoshenko system with thermoelasticity</a> – A Bchatnia, S Chebbi, M Hamouda, A Soufyane, Asymptotic Analysis 114(1-2), 73-91, 2019</li>
-        <li><a href="https://doi.org/10.1007/s40065-024-00473-0" target="_blank">Nonlinear damping effects for the 2D Mindlin–Timoshenko system</a> – A Bchatnia, S Chebbi, M Hamouda, Arabian Journal of Mathematics 13(3), 485-512, 2024</li>
-        <li><a href="https://arxiv.org/abs/2409.15872" target="_blank">Physics-informed neural networks for Timoshenko system with Thermoelasticity</a> – S Chebbi, JM Wacira, M Hamouda, B Bah, arXiv preprint, 2024</li>
-        <li><a href="https://doi.org/10.1007/s10231-023-01386-z" target="_blank">Analysis of a system modeling the interaction between the motion of piston-spring and a viscous gas</a> – S Chebbi, V Mácha, Š Nečasová, Annali di Matematica Pura ed Applicata 203(2), 903-925, 2024</li>
-        
-        <li>Asymptotic behavior and optimality of the energy decay rate of certain Timoshenko systems - S Chebbi, Faculty of sciences of Tunis, 2020</li>
-        <li>Regret measure in continuous time limit for a stochastic Multi-armed bandit problem - S Chebbi, S Dhouib, S Maghsudi</li>
-        <li>Timoshenko Energy decay rate with Physics-Informed Neural Networks (PINNs) - S Chebbi, JM Wacira, M Hamouda, B Bah, 15th International Conference on Sampling Theory and Applications</li>
+        <li><a href="https://doi.org/10.1007/s10231-023-01386-z" target="_blank">Analysis of a system modelling the interaction between the motion of a spring and a viscous gas</a><br><span class="meta">S. Chebbi, V. Mácha, Š. Nečasová &ndash; <em>Annali di Matematica Pura ed Applicata</em> 203, 903&ndash;925, 2024</span></li>
+        <li><a href="https://doi.org/10.1007/s40065-024-00473-0" target="_blank">Nonlinear damping effects for the 2D Mindlin&ndash;Timoshenko system</a><br><span class="meta">A. Bchatnia, S. Chebbi, M. Hamouda &ndash; <em>Arabian Journal of Mathematics</em> 13, 485&ndash;512, 2024</span></li>
+        <li><a href="https://doi.org/10.1007/s40314-019-0982-6" target="_blank">Discrete energy behavior of a damped Timoshenko system</a><br><span class="meta">S. Chebbi, M. Hamouda &ndash; <em>Computational and Applied Mathematics</em> 39, 2020</span></li>
+        <li><a href="https://doi.org/10.3233/ASY-191519" target="_blank">Lower bound and optimality for a nonlinearly damped Timoshenko system with thermoelasticity</a><br><span class="meta">A. Bchatnia, S. Chebbi, M. Hamouda, A. Soufyane &ndash; <em>Asymptotic Analysis</em> 114(1&ndash;2), 73&ndash;91, 2019</span></li>
+      </ul>
+
+      <h3>Preprints and conference posters</h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2409.15872" target="_blank">Physics-informed neural networks for the Timoshenko system with thermoelasticity</a><br><span class="meta">S. Chebbi, J. M. Wacira, M. Hamouda, B. Bah &ndash; arXiv:2409.15872, 2024. Accepted as a poster; submitted as a journal article (Data Science &ndash; From Theory to Practice, T2P workshop)</span></li>
+        <li><a href="https://openreview.net/forum?id=QvGLfi4Zt8" target="_blank">Timoshenko energy decay rate with Physics-Informed Neural Networks (PINNs)</a><br><span class="meta">S. Chebbi, J. M. Wacira, M. Hamouda, B. Bah &ndash; Poster, 15th International Conference on Sampling Theory and Applications (SampTA 2025)</span></li>
+      </ul>
+
+      <h3>Work in progress</h3>
+      <ul>
+        <li>Algorithms for linear bandits with duels and resampling &ndash; with É. Kaufmann</li>
+        <li>Distributed contextual bandits &ndash; with J. Achdou and H. Qiu</li>
+        <li>Regret measure in the continuous-time limit for a stochastic multi-armed bandit problem &ndash; with S. Dhouib and S. Maghsudi</li>
+      </ul>
+
+      <h3>Thesis</h3>
+      <ul>
+        <li>Asymptotic behavior and optimality of the energy of certain Timoshenko systems<br><span class="meta">PhD thesis, Faculty of Sciences of Tunis, University of Tunis El Manar, 2020</span></li>
       </ul>
     </section>
-    </section> <section id="teaching"> <h2>Teaching</h2> <ul> <li> <strong>2020–2021</strong>: Part-time lecturer at <em>Université Libre de Tunis</em>, teaching: <ul> <li>Probability</li> <li>Descriptive Statistics</li> </ul> </li> <li> <strong>2020–2021</strong>: Research and innovation project assistant in <em>PAQ-GAGE</em> and project manager of the Intra-Africa mobility project <strong>AFRIDI</strong> at <em>University of Tunis El Manar</em>. </li> <li> <strong>2017–2020</strong>: Part-time lecturer at the <em>Higher School of Statistics and Information Analysis</em>, teaching: <ul> <li>Variational Calculus tutorials (under the supervision of Prof. Azgel Abichou)</li> <li>Differential Calculus and Convex Optimization</li> </ul> </li> <li> <strong>2019–2020</strong>: Part-time lecturer at the <em>Faculty of Sciences of Tunis</em>, teaching: <ul> <li>Mathematical Methods for Physical Sciences (LFPH3)</li> <li>Integration (LFM3)</li> <li>Analysis 4 (LFM2)</li> </ul> </li> </ul> </section>
-    <section id="projects">
-      <h2>Projects</h2>
+
+    <!-- POSITIONS -->
+    <section id="positions">
+      <h2>Positions</h2>
+      <div class="entry">
+        <div class="entry-head"><strong>Postdoctoral Researcher &ndash; Inria Lille, CRIStAL, Scool team</strong><span class="entry-date">2024&ndash;present</span></div>
+        <p class="meta">Project: robust nonparametric bandit algorithms. Linear bandits, asymptotically optimal algorithms, lower bounds, regret analysis. Collaborator: Émilie Kaufmann.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><strong>Postdoctoral Researcher &ndash; University of Tübingen (Germany), with AIMS South Africa</strong><span class="entry-date">2022&ndash;2024</span></div>
+        <p class="meta">Project: theory and applications to communication networks. Multi-armed bandits, PINNs, interaction between machine learning and PDEs. Collaborators: Setareh Maghsudi, Bubacarr Bah.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><strong>Postdoctoral Researcher &ndash; Institute of Mathematics, Czech Academy of Sciences</strong><span class="entry-date">Sep&ndash;Nov 2022</span></div>
+        <p class="meta">Project: fluid&ndash;structure interaction with a compressible fluid. Collaborators: Šárka Nečasová, Václav Mácha.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><strong>Project Leader &ldquo;AFRIDI&rdquo; &ndash; University of Tunis El Manar</strong><span class="entry-date">2020&ndash;2022</span></div>
+        <p class="meta">Intra-Africa mobility project promoting collaboration and exchanges between African universities. Also research and innovation project assistant in PAQ-GAGE.</p>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head"><strong>Qualification for Associate Professorship (CNU Section 26)</strong><span class="entry-date">France</span></div>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><strong>PhD in Mathematics &ndash; Faculty of Sciences of Tunis, University of Tunis El Manar</strong><span class="entry-date">2016&ndash;2020</span></div>
+        <p class="meta"><em>Asymptotic Behavior and Optimality of the Energy of Certain Timoshenko Systems</em>. Defended on January 9, 2020. Supervisors: Ahmed Bchatnia and Makram Hamouda. Highest honors with congratulations of the jury.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><strong>Master&rsquo;s Degree in Mathematical Modeling and Scientific Computing &ndash; National Engineering School of Tunis</strong><span class="entry-date">2014&ndash;2016</span></div>
+        <p class="meta">Thesis: Lower energy estimates for the Timoshenko system and the Petrowski equation.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><strong>Bachelor&rsquo;s Degree in Fundamental Mathematics &ndash; Faculty of Sciences of Tunis</strong><span class="entry-date">2010&ndash;2014</span></div>
+        <p class="meta">Top 5 of the class.</p>
+      </div>
+    </section>
+
+    <!-- TEACHING -->
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <p>Lectures and tutorials in probability, statistics, optimization, analysis, calculus of variations and differential calculus, for Bachelor and engineering students, including the preparation of lecture notes, problem sets, continuous assessments and exams.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Year</th><th>Role</th><th>Institution</th><th>Subjects</th></tr>
+          <tr><td>2025&ndash;2026</td><td>Teaching assistant</td><td>University of Lille</td><td>Analysis (L1), Probability and Statistics (L2 Computer Science), Statistical Inference (L3 Mathematics)</td></tr>
+          <tr><td>2022&ndash;2023</td><td>Master&rsquo;s selection committee</td><td>AIMS South Africa</td><td>Master&rsquo;s program <a href="https://ai.aims.ac.za/" target="_blank">AI for Science</a></td></tr>
+          <tr><td>2020&ndash;2021</td><td>Teaching assistant</td><td>University of Tunis El Manar</td><td>Integration</td></tr>
+          <tr><td>2020&ndash;2021</td><td>Part-time lecturer</td><td>Private Polytechnic Institute of Tunis (Université Libre de Tunis)</td><td>Probability, Descriptive Statistics</td></tr>
+          <tr><td>2019&ndash;2020</td><td>Part-time lecturer</td><td>Faculty of Sciences of Tunis</td><td>Mathematical Methods for Physical Sciences (LFPH3), Integration (LFM3), Analysis 4 (LFM2), Probability, Complex Analysis</td></tr>
+          <tr><td>2017&ndash;2020</td><td>Lecturer and TA</td><td>Higher School of Statistics and Information Analysis, University of Carthage</td><td>Calculus of Variations, Differential Calculus, Convex Optimization</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- SUPERVISION & SERVICE -->
+    <section id="supervision">
+      <h2>Supervision &amp; Service</h2>
+      <h3>Supervision</h3>
       <ul>
-         <li>Fluid-structure interaction : Compressible Fluid in high dimension. </li>
-         <li>Numerical Simulation of Coupled PDEs - Stable schemes for nonlinear hyperbolic systems.</li>
-        <li>Physics-informed Neural Networks - Using ML to improve predictions in structural mechanics.</li>
-        <li>Optimal algorithms for linear Multi armed bandits problem </li>
+        <li><a href="https://scholar.google.com/citations?user=dUbItFAAAAAJ&amp;hl=en" target="_blank">Nicolás Valenzuela</a>, visiting researcher from Chile at Inria Lille: numerical analysis of fluid&ndash;structure interaction with time-dependent domains using PINNs. Collaboration ongoing with biweekly meetings.</li>
+        <li>Joseph Muthui Wacira, PhD student at AIMS South Africa (co-supervision): PINNs for the energy decay of beam systems, leading to <a href="https://arxiv.org/abs/2409.15872" target="_blank">arXiv:2409.15872</a> and the <a href="https://openreview.net/forum?id=QvGLfi4Zt8" target="_blank">SampTA 2025 poster</a>.</li>
+      </ul>
+      <h3>Coordination and organization</h3>
+      <ul>
+        <li>Organizer of a biweekly <strong>data science reading group</strong> (machine learning and reinforcement learning) for PhD and Master&rsquo;s students, University of Tübingen and AIMS South Africa, under the supervision of Bubacarr Bah.</li>
+        <li>Organization of the <a href="https://groups.google.com/a/aims.ac.za/g/news/c/2jmEIE8tboE" target="_blank">IWR&ndash;AIMS International Day of Mathematics</a> event at AIMS, with Heidelberg University (March 14, 2023).</li>
+        <li>Contribution to the organization of the <a href="https://www.iwr.uni-heidelberg.de/en/training/heiaims" target="_blank">heiAIMS kick-off meeting</a>, Heidelberg, July 10&ndash;12, 2023, where I presented my research.</li>
+        <li>Contribution to the organization of the International Women&rsquo;s Day workshop <a href="https://tuewiml.github.io/news.html" target="_blank">&ldquo;Machine Learning: from Theory to Application&rdquo;</a>, March 8, 2024.</li>
+        <li>Member of the <a href="https://ai.aims.ac.za/selection" target="_blank">selection committee</a> of the Master&rsquo;s program &ldquo;AI for Science&rdquo; at AIMS: application review and shortlisting.</li>
+        <li>Organizing committee of the weekly PhD seminar in mathematics, Faculty of Sciences of Tunis (2018&ndash;2019).</li>
+        <li>Contribution to the organization of <strong>EWRL 2026</strong> in Lille with the Scool team.</li>
       </ul>
     </section>
 
-
-  
-    <section id="women-science"> <h2>Women and Science Activity</h2> <ul> <li>
-      <a href="https://www.daad.de/en/information-services-for-higher-education-institutions/further-information-on-daad-programmes/newsletter-hec-aims-2024-2/" target="_blank"> Interview as a DAAD Postdoctoral Fellow (DAAD Newsletter) </a> </li> <li> <a href="https://africanwomeninmath.org/resources/news/twma-awards-ceremony-best-thesis-pure-and-applied-mathematics-tunisian-women" target="_blank"> TWMA Awards Ceremony – Best Thesis in Pure and Applied Mathematics </a> </li>
-      <li> <a href="https://tuewiml.github.io/" target="_blank"> Participation in TUeWiML (Tübingen Women in Machine Learning) </a> </li> </ul> 
-    </section> <section id="news"> 
-      <h2>News</h2> 
-      <ul> <li> <strong>2024:</strong>  I became a <strong>postdoctoral researcher</strong> at <a href="https://www.inria.fr/en" target="_blank">Inria Lille</a> and a member of the <strong><a href="https://team.inria.fr/scool/team-members/" target="_blank">Scool Team</a></strong>.
-      </li> <li> <strong>2024:</strong> I Became a member of the scientific community of <em>Women in Machine Learning</em> in Tübingen. </li> <li>
-        <strong>20/02/2024:</strong> Gave a talk on <em>"Machine Learning Tool for Solving Beam Model"</em> at the Applied Mathematics Webinar. <br> 🔗 <a href="https://sites.google.com/view/webinar-iau" target="_blank">Webinar Page</a> | <a href="https://www.youtube.com/watch?v=cTvPnk97kZQ" target="_blank">YouTube Video</a> </li> <li> Participated in student selection for the <strong>AI for Science</strong> program at <em>AIMS South Africa</em>. <br> 🔗 <a href="https://ai.aims.ac.za/" target="_blank">AI for Science – AIMS</a> </li> <li> Presented a poster titled <em>“Analysis of a System Modeling the Interaction Between the Motion of a Spring and a Viscous Gas”</em> at the Summer School <strong>Stochastics in Fluids 2023</strong>. <br> 🔗 <a href="https://prague-sum.com/programme/" target="_blank">Program – Prague Summer School</a> </li> <li> Attended a workshop on <strong>Bandits and Statistical Tests</strong>, November 23–24, 2023 at Neues Palais, Potsdam, Germany. <br> 🔗 <a href="https://www.cvernade.com/workshop-tests-and-bandits-in-potsdam-2023" target="_blank">Workshop Details</a> </li> </ul> 
+    <!-- TALKS & EVENTS -->
+    <section id="talks">
+      <h2>Talks &amp; Events</h2>
+      <h3>2025</h3>
+      <ul>
+        <li>Startup Festival 2025, &ldquo;Can we still build an AI startup?&rdquo;: presentation of my experience at Horizon Start Up Day (November 20).</li>
+        <li><a href="https://joon-kwon.github.io/2025-workshop/" target="_blank">Workshop at IHP</a>, Paris, organized by Joon Kwon and Vianney Perchet (November 5&ndash;7).</li>
+        <li>Training &ldquo;Supervising and mentoring PhD students&rdquo;, Adocmétis (February 25&ndash;26).</li>
+      </ul>
+      <h3>2024</h3>
+      <ul>
+        <li>Talk at the AIMS Rwanda data science workshop &ldquo;From Theory to Practice&rdquo;, Kigali: <em>Physics-Informed Neural Networks for Timoshenko System with Thermoelasticity</em> (April 14&ndash;19).</li>
+        <li>Talk at the Applied Mathematics Webinar: <em>Machine Learning Tools for Solving Beam Models</em> (February 20). <a href="https://www.youtube.com/watch?v=cTvPnk97kZQ" target="_blank">Video</a></li>
+      </ul>
+      <h3>2023</h3>
+      <ul>
+        <li><a href="https://www.cvernade.com/workshop-tests-and-bandits-in-potsdam-2023" target="_blank">Workshop on bandits and statistical testing</a>, Neues Palais, Potsdam (November 23&ndash;24).</li>
+        <li>Poster <em>&ldquo;Analysis of a system modeling the interaction between a spring and a viscous gas&rdquo;</em>, <a href="https://prague-sum.com/programme/" target="_blank">Summer school Stochastics in Fluids</a>, Prague (August).</li>
+        <li>Poster session at the inaugural AI Center symposium, Tübingen (July).</li>
+        <li>Speaker at the heiAIMS project kick-off meeting, Heidelberg (July).</li>
+        <li>Talk at &ldquo;Women in Mathematics and its Applications&rdquo;, AIMS South Africa (March 23).</li>
+      </ul>
+      <h3>2022</h3>
+      <ul>
+        <li>Workshop &ldquo;Against the Flow&rdquo;, Będlewo, Poland (October).</li>
+        <li>Winter School &ldquo;Control, Stability, and Singularity Formation in Nonlinear PDEs&rdquo;, Hammamet (December).</li>
+        <li>CIMPA school on mathematical and statistical methods for data science, AIMS Cape Town.</li>
+      </ul>
+      <h3>2017&ndash;2021</h3>
+      <ul>
+        <li>Seminar talk on my PhD work, Amiens, France (2019).</li>
+        <li>Oral presentation at the ICAAM conference, Sousse (2018).</li>
+        <li>CIMPA school &ldquo;Control, Inverse Problems and Geometry&rdquo;, Hammamet (2018).</li>
+        <li>Summer schools in PDEs (Tunis, 2017) and on modeling crystal deformation and self-similar processes (Sinaia, Romania, 2017).</li>
+      </ul>
     </section>
 
-  </div>
+    <!-- AWARDS & SKILLS -->
+    <section id="awards">
+      <h2>Awards &amp; Skills</h2>
+      <h3>Awards</h3>
+      <ul>
+        <li><a href="https://africanwomeninmath.org/resources/news/twma-awards-ceremony-best-thesis-pure-and-applied-mathematics-tunisian-women" target="_blank">TWMA Best PhD Thesis Award in Pure Mathematics</a>, Tunisian Women Mathematicians&rsquo; Association, 2020.</li>
+        <li>DAAD Postdoctoral Fellow (University of Tübingen &ndash; AIMS South Africa).</li>
+      </ul>
+      <h3>Skills</h3>
+      <ul>
+        <li><strong>Programming:</strong> Python, MATLAB, FreeFEM++, LaTeX</li>
+        <li><strong>Languages:</strong> Arabic (native), French (fluent), English (advanced), German (beginner)</li>
+      </ul>
+    </section>
+
+    <!-- WOMEN IN SCIENCE -->
+    <section id="women-science">
+      <h2>Women and Science</h2>
+      <ul>
+        <li><a href="https://www.daad.de/en/information-services-for-higher-education-institutions/further-information-on-daad-programmes/newsletter-hec-aims-2024-2/" target="_blank">Interview as a DAAD Postdoctoral Fellow (DAAD Newsletter)</a></li>
+        <li><a href="https://africanwomeninmath.org/resources/news/twma-awards-ceremony-best-thesis-pure-and-applied-mathematics-tunisian-women" target="_blank">TWMA Awards Ceremony &ndash; Best Thesis in Pure and Applied Mathematics</a></li>
+        <li><a href="https://tuewiml.github.io/" target="_blank">Member of TueWiML (Tübingen Women in Machine Learning)</a></li>
+        <li>Talk at &ldquo;Women in Mathematics and its Applications&rdquo;, AIMS South Africa, 2023.</li>
+      </ul>
+    </section>
+
+    <!-- CV -->
+    <section id="cv">
+      <h2>CV</h2>
+      <p>You can download my CV here: <a href="cv.pdf" target="_blank">Download CV (PDF)</a></p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p><strong>Email:</strong> <a href="mailto:sabrine.chebbi@inria.fr">sabrine.chebbi [at] inria.fr</a></p>
+      <p><strong>Address:</strong> Inria Lille &ndash; Nord Europe, Scool team<br>Parc scientifique de la Haute-Borne, 40 Avenue Halley, Bât. A<br>59650 Villeneuve-d&rsquo;Ascq, France</p>
+    </section>
+
+  </main>
 </div>
 
-
+<footer>
+  <p>&copy; 2026 Sabrine Chebbi &middot; Last updated: December 2026</p>
+  <p><a href="#about">Back to top</a></p>
+</footer>
 
 </body>
 </html>
